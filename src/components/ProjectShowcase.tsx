@@ -22,7 +22,13 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
               <span key={item}>{item}</span>
             ))}
           </div>
-          <p className="project-status">{project.status}</p>
+          {project.githubUrl ? (
+            <a className="project-status" href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub (opens in a new tab)`}>
+              View on GitHub ↗
+            </a>
+          ) : (
+            <p className="project-status">{project.status}</p>
+          )}
         </Reveal>
       ))}
     </div>

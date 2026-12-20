@@ -32,6 +32,7 @@ export type Project = {
   description: string;
   stack: string[];
   status: string;
+  githubUrl?: string;
 };
 
 export type SkillGroup = {
@@ -122,6 +123,14 @@ export const projects: Project[] = [
       'A Python application using Tkinter and AES-256 for message encoding and decoding through a desktop interface.',
     stack: ['Python', 'Tkinter', 'AES-256'],
     status: 'Project link not provided',
+  },
+  {
+    title: 'Local Mail Brief',
+    eyebrow: 'LOCAL AI · WINDOWS APP',
+    description: 'A read-only Gmail companion that runs AI on your laptop. It summarizes and categorizes emails and flags what needs your attention first.',
+    stack: ['Python', 'Tkinter', 'SQLite', 'Ollama', 'Gmail API'],
+    status: 'Personal project',
+    githubUrl: 'https://github.com/Bhanu2711/local-mail-brief',
   },
 ];
 
