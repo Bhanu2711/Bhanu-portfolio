@@ -10,7 +10,6 @@ export function Timeline({ items }: TimelineProps) {
     <div className="timeline">
       {items.map((item, index) => (
         <Reveal className="timeline-item" delay={index * 0.08} key={`${item.organization}-${item.period}`}>
-          <div className="timeline-marker" aria-hidden="true" />
           <div>
             <p className="timeline-period">{item.period}</p>
             <h3>{item.title}</h3>

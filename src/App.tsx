@@ -103,10 +103,7 @@ function App() {
             </Reveal>
             <Reveal className="about-panel" delay={0.12}>
               <p>
-                Bhanu is building toward developer work that values clarity, dependable systems,
-                and purposeful interfaces. His academic path is anchored in Computer Science,
-                supported by practical exposure to Salesforce development, customer-facing
-                operations, and project work in machine learning and applied Python.
+                I’m interested in building dependable software and AI tools that make everyday tasks easier. My computer science background is complemented by hands-on work in Python and machine learning, Salesforce development, and customer support.
               </p>
               <div className="about-list">
                 {aboutHighlights.map((item) => (
@@ -217,7 +214,7 @@ function App() {
                 id="contact-title"
                 eyebrow="Contact"
                 title="Let's build something precise, useful, and quietly polished."
-                copy="Reach Bhanu through verified professional channels."
+                copy="Let’s connect about developer roles, practical AI applications, or tools that run locally."
               />
             </Reveal>
             <Reveal className="contact-panel" delay={0.12}>

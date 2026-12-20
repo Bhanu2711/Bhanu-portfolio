@@ -384,28 +384,16 @@ h1 span {
 
 .timeline {
   display: grid;
-  gap: 0;
-  border-left: 1px solid var(--line);
+  gap: 0.9rem;
 }
 
 .timeline-item {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding: 0 0 clamp(2rem, 4vw, 3.4rem) clamp(1.3rem, 3vw, 2.4rem);
+  padding: clamp(1.1rem, 2.8vw, 1.8rem);
 }
 
-.timeline-marker {
-  position: absolute;
-  top: 0.35rem;
-  left: -0.38rem;
-  width: 0.72rem;
-  height: 0.72rem;
-  border: 1px solid var(--white);
-  border-radius: 999px;
-  background: var(--black);
-  box-shadow: 0 0 0 0.4rem rgba(255, 255, 255, 0.05);
-}
 
 .timeline-period,
 .education-item p,
@@ -427,6 +415,12 @@ h1 span {
   margin-top: 0.35rem;
   font-size: 1.8rem;
   line-height: 1.12;
+}
+
+.timeline-item .timeline-period {
+  margin: 0 0 0.25rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .timeline-org {
@@ -1048,7 +1042,7 @@ body { min-width: 0; background: radial-gradient(ellipse 55rem 37rem at 80% 1%, 
 .project-card--linked a.project-status { color: var(--accent); }
 .about-panel, .contact-panel, .certification-panel, .timeline-item, .skill-group,
 .education-item, .achievement-item, .contact-link, .resume-card { background: #111c2b; border-radius: 13px; }
-.skill-group-title svg, .achievement-item svg, .contact-note svg, .timeline-marker { color: var(--accent); }
+.skill-group-title svg, .achievement-item svg, .contact-note svg { color: var(--accent); }
 .contact-link span { overflow-wrap: anywhere; min-width: 0; }
 .site-footer { background: #0c1522; }
 @media (max-width: 850px) {
