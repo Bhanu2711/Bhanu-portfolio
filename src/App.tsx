@@ -5,13 +5,7 @@ import {
   FileDown,
   MapPin,
 } from 'lucide-react';
-import {
-  MotionConfig,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import { FloatingNav } from './components/FloatingNav';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { Reveal } from './components/Reveal';
@@ -32,73 +26,68 @@ import {
 } from './data/portfolio';
 
 function App() {
-  const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 900], [0, 110]);
-  const heroScale = useTransform(scrollY, [0, 900], [1.03, 1.12]);
+  const featuredProject = projects.find((project) => project.title === 'Local Mail Brief');
+  if (!featuredProject?.githubUrl) throw new Error('Featured project link is missing');
 
   return (
     <MotionConfig reducedMotion="user">
       <FloatingNav items={navItems} resumePath={profile.resumePath} />
       <main id="top">
         <section className="hero-section" aria-labelledby="hero-title">
-          <motion.div
-            className="hero-image"
-            style={{
-              backgroundImage: `url(${profile.heroImage})`,
-              ...(reduceMotion ? {} : { y: heroY, scale: heroScale }),
-            }}
-            aria-hidden="true"
-          />
-          <div className="hero-overlay" aria-hidden="true" />
           <div className="hero-content">
-            <motion.p
-              className="eyebrow hero-eyebrow"
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Portfolio / Creative Developer
-            </motion.p>
-            <motion.h1
-              id="hero-title"
-              aria-label={profile.name}
-              initial={reduceMotion ? false : { opacity: 0, y: 34 }}
-              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span aria-hidden="true">Bhanu</span>
-              <span aria-hidden="true">Prakash</span>
-              <span aria-hidden="true">Ponugupati</span>
-            </motion.h1>
-            <motion.p
-              className="hero-lede"
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {profile.role}
-            </motion.p>
-            <motion.div
-              className="hero-actions"
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <p className="eyebrow hero-eyebrow">Portfolio / Creative Developer</p>
+            <h1 id="hero-title">{profile.name}<span aria-hidden="true">.</span></h1>
+            <p className="hero-lede">{profile.role}</p>
+            <div className="hero-actions">
               <a className="button button-primary" href="#projects">
-                View Projects
-                <ArrowRight aria-hidden="true" size={18} />
+                View Projects <ArrowRight aria-hidden="true" size={18} />
               </a>
               <a className="button button-secondary" href={profile.resumePath} download>
-                Download Resume
-                <Download aria-hidden="true" size={18} />
+                Download Resume <Download aria-hidden="true" size={18} />
               </a>
-            </motion.div>
+            </div>
+            <div className="hero-meta" aria-label="Profile highlights">
+              <span>{profile.location}</span>
+              <span>Computer Science</span>
+              <span>2025 Graduate</span>
+            </div>
           </div>
-          <div className="hero-meta" aria-label="Profile highlights">
-            <span>{profile.location}</span>
-            <span>Computer Science</span>
-            <span>2025 Graduate</span>
+          <a
+            className="studio-feature"
+            href={featuredProject.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View Local Mail Brief on GitHub (opens in a new tab)"
+          >
+            <div className="studio-stripe"><span>Featured build / Local AI</span><ExternalLink size={16} aria-hidden="true" /></div>
+            <div className="studio-window" aria-hidden="true">
+              <div className="studio-window-bar"><i /><i /><i /><span>Local Mail Brief</span><em>Sample data</em></div>
+              <div className="studio-window-body">
+                <div className="studio-app-title">Inbox brief <small>● Offline demo</small></div>
+                <div className="studio-metrics">
+                  <div><strong>06</strong><small>Emails</small></div>
+                  <div><strong>02</strong><small>Needs attention</small></div>
+                  <div><strong>04</strong><small>Can wait</small></div>
+                </div>
+                <div className="studio-inbox-row"><span><b>Project feedback due Friday</b><small>Work · Review requested</small></span><mark>High</mark></div>
+                <div className="studio-inbox-row"><span><b>Your order is on its way</b><small>Updates · No action needed</small></span><mark className="studio-low">Low</mark></div>
+              </div>
+            </div>
+            <div className="studio-stripe"><span>Local Mail Brief / Windows</span><span>App mockup</span></div>
+          </a>
+        </section>
+
+        <section className="page-section contrast-section" id="projects" aria-labelledby="projects-title">
+          <div className="section-inner">
+            <Reveal>
+              <SectionHeading
+                id="projects-title"
+                eyebrow="Featured Projects"
+                title="Focused builds with practical technical foundations."
+                copy="Project cards avoid invented links or metrics and leave clear space for future case-study updates."
+              />
+            </Reveal>
+            <ProjectShowcase projects={projects} />
           </div>
         </section>
 
@@ -139,20 +128,6 @@ function App() {
               />
             </Reveal>
             <Timeline items={experience} />
-          </div>
-        </section>
-
-        <section className="page-section contrast-section" id="projects" aria-labelledby="projects-title">
-          <div className="section-inner">
-            <Reveal>
-              <SectionHeading
-                id="projects-title"
-                eyebrow="Featured Projects"
-                title="Focused builds with practical technical foundations."
-                copy="Project cards avoid invented links or metrics and leave clear space for future case-study updates."
-              />
-            </Reveal>
-            <ProjectShowcase projects={projects} />
           </div>
         </section>
 
