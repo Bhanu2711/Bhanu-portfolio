@@ -506,6 +506,32 @@ h1 span {
   transform: translateY(-6px);
 }
 
+.project-card--linked {
+  position: relative;
+}
+
+.project-card--linked a.project-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--silver);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.project-card--linked a.project-status::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+  content: '';
+}
+
+.project-card--linked a.project-status:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .project-card-top {
   display: flex;
   align-items: center;

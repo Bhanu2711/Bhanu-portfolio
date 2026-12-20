@@ -10,7 +10,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   return (
     <div className="project-grid">
       {projects.map((project, index) => (
-        <Reveal className="project-card" delay={index * 0.1} key={project.title}>
+        <Reveal className={project.githubUrl ? 'project-card project-card--linked' : 'project-card'} delay={index * 0.1} key={project.title}>
           <div className="project-card-top">
             <span>{project.eyebrow}</span>
             <ArrowUpRight aria-hidden="true" size={18} />
