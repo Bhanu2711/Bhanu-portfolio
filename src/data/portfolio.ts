@@ -46,6 +46,7 @@ export type EducationItem = {
   institution: string;
   period?: string;
   detail: string;
+  coursework?: string[];
 };
 
 export type ContactLink = {
@@ -75,7 +76,7 @@ export const navItems: NavItem[] = [
 ];
 
 export const aboutHighlights = [
-  'Bachelor of Engineering in Computer Science, Malla Reddy University.',
+  'Computer Science graduate with a Cybersecurity specialization, Malla Reddy University.',
   'Interested in developer roles that combine dependable engineering, cloud awareness, and practical problem solving.',
   'Comfortable moving between programming fundamentals, web interfaces, databases, Linux basics, and networking concepts.',
 ];
@@ -157,16 +158,28 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Systems',
     icon: Wifi,
-    skills: ['Linux fundamentals', 'TCP/IP', 'DNS'],
+    skills: ['Linux fundamentals', 'Networking fundamentals', 'TCP/IP', 'DNS', 'Network monitoring'],
+  },
+  {
+    title: 'Cybersecurity',
+    icon: ShieldCheck,
+    skills: ['Wireshark (basic)', 'Burp Suite (basic)', 'AES-256 encryption fundamentals'],
   },
 ];
 
 export const education: EducationItem[] = [
   {
-    title: 'Bachelor of Engineering in Computer Science',
+    title: 'B.Tech in Computer Science (Cybersecurity Specialization)',
     institution: 'Malla Reddy University',
     period: 'June 2021 - May 2025',
     detail: 'CGPA 7.84/10',
+    coursework: [
+      'Vulnerability Assessment and Penetration Testing (VAPT)',
+      'Malware Analysis and Reverse Engineering',
+      'Applied Cryptography',
+      'Computer Networks',
+      'Incident Response and Threat Detection',
+    ],
   },
   {
     title: 'Class 12',

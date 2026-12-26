@@ -134,7 +134,7 @@ function App() {
               <SectionHeading
                 id="skills-title"
                 eyebrow="Technical Skills"
-                title="A compact toolkit across software, data, cloud, and systems."
+                title="A compact toolkit across software, data, cloud, systems, and cybersecurity."
               />
             </Reveal>
             <SkillGroups groups={skillGroups} />
@@ -158,6 +158,14 @@ function App() {
                     <h3>{item.title}</h3>
                     <span>{item.institution}</span>
                     <strong>{item.detail}</strong>
+                    {item.coursework && (
+                      <div className="education-coursework">
+                        <strong>Relevant coursework</strong>
+                        <ul>
+                          {item.coursework.map((course) => <li key={course}>{course}</li>)}
+                        </ul>
+                      </div>
+                    )}
                   </article>
                 ))}
               </Reveal>
