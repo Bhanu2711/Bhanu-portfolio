@@ -61,7 +61,6 @@ export const profile = {
   role: 'Computer Science graduate who loves building AI applications, with a focus on clean software, cloud-ready systems, and thoughtful user experiences.',
   location: 'Hyderabad, India',
   resumePath: 'assets/resume/Bhanu-Prakash-Ponugupati-Resume.pdf',
-  heroImage: 'assets/images/hero-mountains.png',
   summary: 'I’m a Computer Science graduate from Malla Reddy University, and I love building practical AI applications. My academic and internship work spans Java, Python, web fundamentals, databases, cloud concepts, DevOps tools, and machine learning.',
 };
 
