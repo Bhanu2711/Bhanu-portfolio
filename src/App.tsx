@@ -10,6 +10,7 @@ import { FloatingNav } from './components/FloatingNav';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { Reveal } from './components/Reveal';
 import { SectionHeading } from './components/SectionHeading';
+import { SketchBot } from './components/SketchBot';
 import { SkillGroups } from './components/SkillGroups';
 import { Timeline } from './components/Timeline';
 import {
@@ -26,7 +27,7 @@ import {
 } from './data/portfolio';
 
 function App() {
-  const featuredProject = projects.find((project) => project.title === 'Local Mail Brief');
+  const featuredProject = projects.find((project) => project.title === 'Job Application Tracker');
   if (!featuredProject?.githubUrl) throw new Error('Featured project link is missing');
 
   return (
@@ -57,23 +58,22 @@ function App() {
             href={featuredProject.githubUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="View Local Mail Brief on GitHub (opens in a new tab)"
+            aria-label="View Job Application Tracker on GitHub (opens in a new tab)"
           >
-            <div className="studio-stripe"><span>Featured build / Local AI</span><ExternalLink size={16} aria-hidden="true" /></div>
+            <span className="hero-bot"><SketchBot variant="orange" /></span>
+            <div className="studio-stripe"><span>Latest build / v1.0.0</span><ExternalLink size={16} aria-hidden="true" /></div>
             <div className="studio-window" aria-hidden="true">
-              <div className="studio-window-bar"><i /><i /><i /><span>Local Mail Brief</span><em>Sample data</em></div>
+              <div className="studio-window-bar"><i /><i /><i /><span>Start Tracker.cmd / local preview</span><em>Illustration</em></div>
               <div className="studio-window-body">
-                <div className="studio-app-title">Inbox brief <small>● Offline demo</small></div>
-                <div className="studio-metrics">
-                  <div><strong>06</strong><small>Emails</small></div>
-                  <div><strong>02</strong><small>Needs attention</small></div>
-                  <div><strong>04</strong><small>Can wait</small></div>
-                </div>
-                <div className="studio-inbox-row"><span><b>Project feedback due Friday</b><small>Work · Review requested</small></span><mark>High</mark></div>
-                <div className="studio-inbox-row"><span><b>Your order is on its way</b><small>Updates · No action needed</small></span><mark className="studio-low">Low</mark></div>
+                <div className="terminal-line"><span>$</span> start_tracker.cmd</div>
+                <div className="terminal-line muted-command"><span>&gt;</span> Claude + Google Drive connected</div>
+                <div className="terminal-line"><span>✓</span> PDF + job description paired</div>
+                <div className="terminal-card"><div><small>FICTIONAL EXAMPLE</small><strong>JOB-001 · Atlas Editor</strong></div><mark>Approve ✓</mark></div>
+                <div className="terminal-line"><span>&gt;</span> Ready to review your next application</div>
+                <div className="terminal-cursor">_</div>
               </div>
             </div>
-            <div className="studio-stripe"><span>Local Mail Brief / Windows</span><span>App mockup</span></div>
+            <div className="studio-stripe"><span>Job Application Tracker / Windows</span><span>View GitHub ↗</span></div>
           </a>
         </section>
 
@@ -84,7 +84,7 @@ function App() {
                 id="projects-title"
                 eyebrow="Featured Projects"
                 title="Focused builds with practical technical foundations."
-                copy="Project cards avoid invented links or metrics and leave clear space for future case-study updates."
+                copy="Explore my builds. Move your cursor between the project windows and meet the little guide."
               />
             </Reveal>
             <ProjectShowcase projects={projects} />
@@ -273,7 +273,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="site-footer">
+      <footer className="site-footer"><span className="footer-bot"><SketchBot variant="green" /></span>
         <span>Bhanu Prakash Ponugupati</span>
         <a href="#top">Back to top</a>
       </footer>

@@ -132,6 +132,14 @@ export const projects: Project[] = [
     status: 'Personal project',
     githubUrl: 'https://github.com/Bhanu2711/local-mail-brief',
   },
+  {
+    title: 'Job Application Tracker',
+    eyebrow: 'LOCAL AI / WORKFLOW AUTOMATION',
+    description: 'A local Windows web app that pairs tailored resume PDFs with matching job descriptions through Claude and Google Drive. Review, approve, search, and track applications while keeping submissions under your control.',
+    stack: ['Python', 'HTML', 'CSS', 'JavaScript', 'Claude', 'Google Drive'],
+    status: 'v1.0.0 runnable release',
+    githubUrl: 'https://github.com/Bhanu2711/job-application-tracker',
+  },
 ];
 
 export const skillGroups: SkillGroup[] = [
